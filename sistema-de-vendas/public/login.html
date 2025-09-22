@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Sistema de Vendas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h1>Sistema de Vendas</h1>
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" required>
+      </div>
+      <div class="form-group">
+        <label for="senha">Senha:</label>
+        <input type="password" id="senha" required>
+      </div>
+      <button type="submit">Entrar</button>
+    </form>
+    <div id="mensagem" class="mensagem"></div>
+    
+    <div class="contas-teste">
+      <h3>Contas para teste:</h3>
+      <p><strong>Admin:</strong> admin@email.com / admin123</p>
+      <p><strong>Vendedor:</strong> vendedor@email.com / vendedor123</p>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "meu-sistema-vendas",
+  "version": "1.0.0",
+  "description": "Sistema de vendas com interface de admin e vendedor",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.3",
+    "express": "^4.21.2",
+    "express-session": "^1.17.3",
+    "json2csv": "^6.0.0-alpha.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

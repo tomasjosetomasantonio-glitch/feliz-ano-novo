@@ -1,0 +1,38 @@
+0 verbose cli /data/data/com.termux/files/usr/bin/node /data/data/com.termux/files/usr/bin/npm
+1 info using npm@11.5.1
+2 info using node@v24.7.0
+3 silly config load:file:/data/data/com.termux/files/usr/lib/node_modules/npm/npmrc
+4 silly config load:file:/storage/emulated/0/sistema-de-vendas/.npmrc
+5 silly config load:file:/data/data/com.termux/files/home/.npmrc
+6 silly config load:file:/data/data/com.termux/files/usr/etc/npmrc
+7 verbose title npm init
+8 verbose argv "init" "--yes"
+9 verbose logfile logs-max:10 dir:/data/data/com.termux/files/home/.npm/_logs/2025-09-21T21_52_54_020Z-
+10 verbose logfile /data/data/com.termux/files/home/.npm/_logs/2025-09-21T21_52_54_020Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly package data {
+12 silly package data   name: 'meu-sistema-vendas',
+12 silly package data   version: '1.0.0',
+12 silly package data   description: 'Sistema de vendas com interface de admin e vendedor',
+12 silly package data   main: 'server.js',
+12 silly package data   scripts: { start: 'node server.js', dev: 'nodemon server.js' },
+12 silly package data   dependencies: {
+12 silly package data     express: '^4.18.2',
+12 silly package data     'body-parser': '^1.20.2',
+12 silly package data     'express-session': '^1.17.3',
+12 silly package data     bcryptjs: '^2.4.3'
+12 silly package data   },
+12 silly package data   devDependencies: { nodemon: '^3.0.1' },
+12 silly package data   keywords: [],
+12 silly package data   author: '',
+12 silly package data   license: 'ISC',
+12 silly package data   type: 'commonjs',
+12 silly package data   Symbol(newline): '\n',
+12 silly package data   Symbol(indent): '  '
+12 silly package data }
+13 verbose cwd /storage/emulated/0/sistema-de-vendas
+14 verbose os Linux 4.14.113-27176651
+15 verbose node v24.7.0
+16 verbose npm  v11.5.1
+17 verbose exit 0
+18 info ok

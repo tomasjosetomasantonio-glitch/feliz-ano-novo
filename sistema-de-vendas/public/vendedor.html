@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel do Vendedor - Sistema de Vendas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Painel do Vendedor</h1>
+    <div class="user-info">
+      <span id="userName"></span>
+      <button onclick="logout()">Sair</button>
+    </div>
+  </header>
+  
+  <main>
+    <section id="vendas">
+      <h2>Registrar Nova Venda</h2>
+      
+      <form id="formVenda">
+        <div class="form-group">
+          <label for="produtoSelect">Produto:</label>
+          <select id="produtoSelect" required>
+            <option value="">Selecione um produto</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="quantidade">Quantidade:</label>
+          <input type="number" id="quantidade" min="1" required>
+        </div>
+        <div class="produto-info">
+          <p>Preço unitário: <span id="precoUnitario">MT 0.00</span></p>
+          <p>Estoque disponível: <span id="estoqueDisponivel">0</span></p>
+          <p>Total: <span id="totalVenda">MT 0.00</span></p>
+        </div>
+        <button type="submit">Registrar Venda</button>
+      </form>
+      
+      <h2>Minhas Vendas</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Quantidade</th>
+              <th>Preço Unit.</th>
+              <th>Total</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody id="minhasVendas"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  
+  <script src="auth.js"></script>
+  <script src="vendedor.js"></script>
+</body>
+</html>

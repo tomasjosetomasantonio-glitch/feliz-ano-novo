@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Sistema de Vendas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Sistema de Vendas com Estoque</h1>
+
+<h2>Produtos</h2>
+<form id="formProduto">
+  <input type="text" id="nomeProduto" placeholder="Nome do Produto" required>
+  <input type="number" id="precoProduto" placeholder="Preço (MT)" required>
+  <input type="number" id="estoqueProduto" placeholder="Estoque" required>
+  <button type="submit">Cadastrar Produto</button>
+</form>
+
+<h2>Registrar Venda</h2>
+<form id="formVenda">
+  <select id="produto" required></select>
+  <input type="number" id="quantidade" placeholder="Quantidade" required>
+  <button type="submit">Registrar Venda</button>
+</form>
+
+<h2>Histórico de Vendas</h2>
+<table>
+  <thead>
+    <tr><th>Produto</th><th>Qtd</th><th>Preço</th><th>Total</th><th>Data</th></tr>
+  </thead>
+  <tbody id="listaVendas"></tbody>
+</table>
+
+<h2>Relatório</h2>
+<p>Total de hoje: <strong id="totalDia">0</strong> MT</p>
+<p>Total do mês: <strong id="totalMes">0</strong> MT</p>
+<p>Total geral: <strong id="totalGeral">0</strong> MT</p>
+<p>Quantidade de vendas: <strong id="quantidadeVendas">0</strong></p>
+<button onclick="exportarGeral()">Exportar Todas Vendas (CSV)</button>
+
+<h2>Filtrar Vendas por Data</h2>
+<input type="date" id="dataFiltro">
+<button onclick="filtrarPorData()">Filtrar</button>
+<button onclick="exportarData()">Exportar CSV desta Data</button>
+<div id="resultadoFiltro"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

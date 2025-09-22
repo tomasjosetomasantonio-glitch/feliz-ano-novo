@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "nome": "Administrador",
+    "email": "admin@email.com",
+    "senha": "$2a$10$8C1DHA12iyqeEY2426d7geRNl.QCTIPHT6TNhkVMOxYJIMNM6yqBy",
+    "tipo": "admin"
+  },
+  {
+    "id": 2,
+    "nome": "Vendedor Teste",
+    "email": "vendedor@email.com",
+    "senha": "$2a$10$./q4DCGTr7PcVn.imUZx1eBD1bLsYbf72yQeWKOK9NLxrSmWK4Nn.",
+    "tipo": "vendedor"
+  }
+]
