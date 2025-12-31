@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Ano Novo!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            padding: 30px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ff9a00, #ff0080, #00ffcc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: #ffd166;
+        }
+        
+        .input-section {
+            margin: 30px 0;
+            padding: 25px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        label {
+            display: block;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #a9e4ff;
+        }
+        
+        input {
+            width: 100%;
+            max-width: 400px;
+            padding: 15px;
+            font-size: 1.2rem;
+            border: 2px solid #4d96ff;
+            border-radius: 10px;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        input:focus {
+            border-color: #ff9a00;
+            box-shadow: 0 0 15px rgba(255, 154, 0, 0.5);
+        }
+        
+        button {
+            background: linear-gradient(90deg, #ff9a00, #ff6b6b);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.6);
+        }
+        
+        button:active {
+            transform: translateY(1px);
+        }
+        
+        .message-section {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255, 154, 0, 0.1), rgba(0, 200, 255, 0.1));
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: none;
+        }
+        
+        .message-section.show {
+            display: block;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .message {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+            color: #ffd166;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .message span {
+            color: #ff9a00;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 154, 0, 0.7);
+        }
+        
+        .fireworks {
+            font-size: 2.5rem;
+            margin: 20px 0;
+            letter-spacing: 10px;
+            color: #ff9a00;
+        }
+        
+        .developer {
+            margin-top: 30px;
+            padding: 15px;
+            font-size: 1rem;
+            color: #a9e4ff;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .developer strong {
+            color: #ff9a00;
+        }
+        
+        .instructions {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: #ccc;
+            text-align: left;
+        }
+        
+        .instructions h3 {
+            color: #ff9a00;
+            margin-bottom: 10px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 10px rgba(255, 154, 0, 0.7); }
+            50% { text-shadow: 0 0 20px rgba(255, 154, 0, 0.9), 0 0 30px rgba(255, 107, 107, 0.7); }
+        }
+        
+        .glow {
+            animation: glow 2s infinite alternate;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .message { font-size: 1.8rem; }
+            .container { padding: 20px; }
+        }
+        
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.4rem; }
+            .message { font-size: 1.5rem; }
+            .fireworks { font-size: 1.8rem; letter-spacing: 5px; }
+            button { padding: 12px 30px; font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 Feliz Ano Novo! 🎉</h1>
+        <h2>Que 2026 seja repleto de alegrias e conquistas!</h2>
+        
+        <div class="input-section">
+            <label for="name"><i class="fas fa-user"></i> Digite seu nome:</label>
+            <input type="text" id="name" placeholder="Seu nome aqui..." autofocus>
+            <button id="submit-btn">
+                <i class="fas fa-paper-plane"></i> Exibir Mensagem
+            </button>
+        </div>
+        
+        <div class="message-section" id="message-section">
+            <div class="fireworks">
+                ✨ 🎆 🎇 ✨
+            </div>
+            <div class="message" id="message"></div>
+            <div class="fireworks">
+                ✨ 🎆 🎇 ✨
+            </div>
+        </div>
+        
+        <div class="developer">
+            <p>Desenvolvido por <strong>Tomas.J.T.A</p>
+        </div>
+        
+        <div class="instructions">
+            <h2>🧑🏾‍💻Transformo ideias em mensagens personalizadas</h3>
+            <p>Crio mensagens prontas e personalizadas para:</p>
+            <p>1. 🎉 Aniversários</p>
+            <p>2. 💍 Convites de eventos </p>
+            <p>3. ❤️ Mensagens especiais</p>
+            <p>4. 📢 Divulgação de negócios</p>
+            <h3>Quer uma mensagem bonita, simples e personalizada como essa? 👇
+</h2>
+            <p>📲 Fale comigo: 869276546.whatsapp</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const nameInput = document.getElementById('name');
+            const submitBtn = document.getElementById('submit-btn');
+            const messageSection = document.getElementById('message-section');
+            const messageElement = document.getElementById('message');
+            
+            // Função para exibir a mensagem personalizada
+            function showMessage() {
+                const userName = nameInput.value.trim();
+                
+                if (userName === '') {
+                    alert('Por favor, digite seu nome!');
+                    nameInput.focus();
+                    return;
+                }
+                
+                // Mensagens personalizadas
+                const messages = [
+                    `Feliz Ano Novo, <span>${userName}</span>! Que 2026 seja incrível para você!`,
+                    `Que 2026 traga muitas alegrias para você, <span>${userName}</span>! Feliz Ano Novo!`,
+                    `Um novo ano começa cheio de esperanças. Feliz 2026, <span>${userName}</span>!`,
+                    `<span>${userName}</span>, que o novo ano traga saúde, paz e prosperidade! Feliz 2026!`,
+                    `Feliz Ano Novo, <span>${userName}</span>! Que todos os seus sonhos se realizem em 2026!`
+                ];
+                
+                // Seleciona uma mensagem aleatória
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                
+                // Exibe a mensagem
+                messageElement.innerHTML = randomMessage;
+                messageSection.classList.add('show');
+                
+                // Adiciona efeito de brilho à mensagem
+                const nameSpan = messageElement.querySelector('span');
+                nameSpan.classList.add('glow');
+                
+                // Rola a página até a mensagem
+                messageSection.scrollIntoView({ behavior: 'smooth' });
+                
+                // Efeito de confete visual
+                createFireworks();
+            }
+            
+            // Função para criar efeito de fogos de artifício
+            function createFireworks() {
+                const fireworks = document.querySelector('.fireworks');
+                const emojis = ['✨', '🎆', '🎇', '🎉', '🎊', '🥳', '🪅', '🪩'];
+                
+                // Limpa o conteúdo anterior
+                fireworks.innerHTML = '';
+                
+                // Cria novos emojis com animação
+                for (let i = 0; i < 8; i++) {
+                    const emoji = document.createElement('span');
+                    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    emoji.style.display = 'inline-block';
+                    emoji.style.animation = `fadeIn 0.5s ease-out ${i * 0.1}s both`;
+                    fireworks.appendChild(emoji);
+                    
+                    // Adiciona espaçamento
+                    if (i < 7) fireworks.appendChild(document.createTextNode(' '));
+                }
+            }
+            
+            // Evento de clique no botão
+            submitBtn.addEventListener('click', showMessage);
+            
+            // Evento de pressionar Enter no campo de texto
+            nameInput.addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    showMessage();
+                }
+            });
+            
+            // Efeito inicial de fogos de artifício
+            createFireworks();
+            
+            // Mensagem inicial se já houver um nome no armazenamento local
+            if (localStorage.getItem('newYearUserName')) {
+                nameInput.value = localStorage.getItem('newYearUserName');
+            }
+            
+            // Salva o nome no armazenamento local quando o usuário digitar
+            nameInput.addEventListener('input', function() {
+                localStorage.setItem('newYearUserName', nameInput.value);
+            });
+        });
+    </script>
+</body>
+</html>
